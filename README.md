@@ -129,6 +129,16 @@ tv_transmitall 1
 Of course, you can tweak the values.
 
 
+## CrossStrike
+
+When the CrossStrike plugin links this CS:GO server with a CS2 server, run pugsetup only on the CS:GO server, and only when it is CrossStrike's round master (`--round-master csgo`). Compatibility is controlled by `sm_pugsetup_crossstrike_compat` (0 = off, 1 = on when CrossStrike is loaded (default), 2 = always on). With it on:
+
+- The other server's players (proxy bots on T or CT) count as players and are always ready; set the team size to the size of the whole match.
+- The map type is forced to the current map, since the other server does not follow a map change. Start both servers on the same map.
+- Knife rounds are disabled: the knife config is not synced and a side choice is not followed by the other server.
+- `!pause` is disabled: a pause is not synced to the other server.
+- Captains, random teams and the team locker only move players on this server; proxy bots keep the team of their player.
+
 ## Commands
 
 Some commands that are important are (all of these are actually sm_ commands for console, but most people use the ! chat command):

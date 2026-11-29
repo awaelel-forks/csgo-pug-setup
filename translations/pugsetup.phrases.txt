@@ -487,4 +487,16 @@
 		"#format"		"{1:s},{2:s},{3:s}"
 		"en"		"{GREEN}{1}{NORMAL} won, {GREEN}{2}{NORMAL} came in 2nd, {GREEN}{3}{NORMAL} in 3rd"
 	}
+	"CrossStrikeCurrentMap"
+	{
+		"en"		"CrossStrike is running: the match is played on the current map."
+	}
+	"CrossStrikeNoKnife"
+	{
+		"en"		"CrossStrike is running: knife rounds are disabled."
+	}
+	"CrossStrikeNoPause"
+	{
+		"en"		"CrossStrike is running: pausing is disabled."
+	}
 }

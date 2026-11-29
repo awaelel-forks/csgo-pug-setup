@@ -294,6 +294,7 @@ public int DemoHandler(int client) {
  * Called when the setup phase is over and the ready-up period should begin.
  */
 public void SetupFinished() {
+  CrossStrike_EnforceSetup();
   ExecWarmupConfigs();
 
   if (g_UseGameWarmupCvar.IntValue != 0)

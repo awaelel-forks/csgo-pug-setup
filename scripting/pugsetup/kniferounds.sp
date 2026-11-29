@@ -85,7 +85,8 @@ public void EndKnifeRound(bool swap) {
 
   if (swap) {
     for (int i = 1; i <= MaxClients; i++) {
-      if (IsValidClient(i)) {
+      // CrossStrike proxies take their team from the other server.
+      if (IsValidClient(i) && !IsCrossStrikeProxy(i)) {
         int team = GetClientTeam(i);
         if (team == CS_TEAM_T) {
           SwitchPlayerTeam(i, CS_TEAM_CT);

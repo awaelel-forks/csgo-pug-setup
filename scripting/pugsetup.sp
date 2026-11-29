@@ -95,7 +95,7 @@ bool g_DoAimWarmup = false;
 bool g_DoPlayout = false;
 
 /** Other important variables about the state of the game **/
-TeamBalancerFunction g_BalancerFunction = INVALID_FUNCTION;
+Function g_BalancerFunction = INVALID_FUNCTION;
 Handle g_BalancerFunctionPlugin = INVALID_HANDLE;
 
 GameState g_GameState = GameState_None;
@@ -186,6 +186,7 @@ Handle g_hOnWarmupCfg = INVALID_HANDLE;
 
 #include "pugsetup/captainpickmenus.sp"
 #include "pugsetup/configs.sp"
+#include "pugsetup/crossstrike.sp"
 #include "pugsetup/consolecommands.sp"
 #include "pugsetup/instantrunoffvote.sp"
 #include "pugsetup/kniferounds.sp"
@@ -323,6 +324,8 @@ public void OnPluginStart() {
   g_WarmupMoneyOnSpawnCvar = CreateConVar(
       "sm_pugsetup_money_on_warmup_spawn", "1",
       "Whether clients recieve 16,000 dollars when they spawn. It's recommended you use mp_death_drop_gun 0 in your warmup config if you use this.");
+
+  CrossStrike_Init();
 
   /** Create and exec plugin's configuration file **/
   AutoExecConfig(true, "pugsetup", "sourcemod/pugsetup");
@@ -594,6 +597,11 @@ public Action Timer_CheckReady(Handle timer) {
       }
     }
   }
+
+  // CrossStrike: the other server's players are here as proxy bots and cannot ready up.
+  int proxies = CountCrossStrikeProxies();
+  readyPlayers += proxies;
+  totalPlayers += proxies;
 
   if (totalPlayers >= PugSetup_GetPugMaxPlayers()) {
     GiveReadyHints();
@@ -1254,6 +1262,12 @@ public Action Command_Pause(int client, int args) {
   if (!Pauseable() || IsPaused())
     return Plugin_Handled;
 
+  if (CrossStrikeCompat()) {
+    if (IsValidClient(client))
+      PugSetup_Message(client, "%t", "CrossStrikeNoPause");
+    return Plugin_Handled;
+  }
+
   if (g_MutualUnpauseCvar.IntValue != 0) {
     PugSetup_SetPermissions("sm_pause", Permission_All);
   }
@@ -1867,7 +1881,7 @@ public void StartGame() {
 }
 
 public Action Timer_BeginMatch(Handle timer) {
-  if (g_DoKnifeRound) {
+  if (g_DoKnifeRound && !CrossStrikeCompat()) {
     ChangeState(GameState_KnifeRound);
     CreateTimer(3.0, StartKnifeRound, _, TIMER_FLAG_NO_MAPCHANGE);
   } else {

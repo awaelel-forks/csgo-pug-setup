@@ -501,7 +501,7 @@ public int Native_SetTeamBalancer(Handle plugin, int numParams) {
   bool override = GetNativeCell(2);
   if (!PugSetup_IsTeamBalancerAvaliable() || override) {
     g_BalancerFunctionPlugin = plugin;
-    g_BalancerFunction = view_as<TeamBalancerFunction>(GetNativeFunction(1));
+    g_BalancerFunction = GetNativeFunction(1);
     return true;
   }
   return false;
